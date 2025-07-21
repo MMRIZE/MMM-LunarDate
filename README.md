@@ -1,10 +1,13 @@
 # MMM-LunarDate
-MagicMirror Module - Lunar date of today (Chinese Zodiac)
+
+**MMM-LunarDate** is a module for [MagicMirror](https://magicmirror.builders/) to display the Lunar date of today (Chinese Zodiac).
 
 ## Screenshot
-![Screenshot](https://github.com/eouia/MMM-LunarDate/blob/master/screenshot.png?raw=true)
+
+![Screenshot](screenshot.png)
 
 ## Information
+
 - This module will display Asian(of Korea or China) Lunar Calendar date and details.
 - This Lunar Calendar is based on result of Korean astronomical observation, so it could be slightly different with that of Chinese. (But almost same, so I believe it will be compatible.)
 - You can get the color, Wuxing, zodiac for the day, month and year.(in English)
@@ -15,40 +18,52 @@ MagicMirror Module - Lunar date of today (Chinese Zodiac)
   - https://en.wikipedia.org/wiki/Heavenly_Stems
   - https://en.wikipedia.org/wiki/Earthly_Branches
 
-
-
-
 ## Installation
+
+Go to your MagicMirror's `modules` directory, clone this repository and install dependencies:
+
 ```shell
 cd ~/MagicMirror/modules
-git clone https://github.com/eouia/MMM-LunarDate
+git clone https://github.com/MMRIZE/MMM-LunarDate
 cd MMM-LunarDate
 npm install
 ```
 
+## Update
+
+To update this module, go to the `MMM-LunarDate` directory, pull the latest changes and install any new dependencies:
+
+```shell
+cd ~/MagicMirror/modules/MMM-LunarDate
+git pull
+npm install
+```
+
 ## Configuration
+
+Add the following config block to the `modules` array in the `config/config.js` file:
+
 ```javascript
-{
-  module: "MMM-LunarDate",
-  position: "top_right",
-  config: {
-    template: `
-      <p>
-        <br/>%LUNAR_YEAR_S60_C%年 %LUNAR_MONTH_S60_C%月(%LUNAR_LEAPMONTH_K%%LUNAR_MONTH_K%) %LUNAR_DAY_S60_C%日(%LUNAR_DAY_K%)
-        <br/>Day of %LUNAR_DAY_STEM_COLOR% %LUNAR_DAY_BRANCH_ZODIAC%
-        <br/>Month of %LUNAR_MONTH_STEM_COLOR% %LUNAR_MONTH_BRANCH_ZODIAC%
-        <br/>Year of %LUNAR_YEAR_STEM_COLOR% %LUNAR_YEAR_BRANCH_ZODIAC%
-      </p>
-    `,
-  }
-},
+    {
+      module: "MMM-LunarDate",
+      position: "top_right",
+      config: {
+        template: `
+          <p>
+            <br/>%LUNAR_YEAR_S60_C%年 %LUNAR_MONTH_S60_C%月(%LUNAR_LEAPMONTH_K%%LUNAR_MONTH_K%) %LUNAR_DAY_S60_C%日(%LUNAR_DAY_K%)
+            <br/>Day of %LUNAR_DAY_STEM_COLOR% %LUNAR_DAY_BRANCH_ZODIAC%
+            <br/>Month of %LUNAR_MONTH_STEM_COLOR% %LUNAR_MONTH_BRANCH_ZODIAC%
+            <br/>Year of %LUNAR_YEAR_STEM_COLOR% %LUNAR_YEAR_BRANCH_ZODIAC%
+          </p>
+        `,
+      }
+    },
 ```
 
 ### Template Tags
+
 `Gregorian 13th September, 2018` will be converted to `3rd August` in Lunar Calendar.
 There could be many detailed information in Lunar Calendar, so you can use Template tags for displaying specific infos.
-
-
 
 |Tag   |Output Example   |Memo   |
 |---|---|---|
