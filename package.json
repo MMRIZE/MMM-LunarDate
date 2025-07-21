@@ -1,9 +1,10 @@
 {
-  "name": "MMM-LunarDate",
-  "version": "1.0.0",
-  "description": "MagicMirror Module for displaying Today's Lunar date",
+  "name": "mmm-lunardate",
+  "version": "2.0.0",
+  "description": "A MagicMirror² module for displaying today's Lunar date.",
   "main": "MMM-LunarDate.js",
-  "repository": "https://github.com/eouia/MMM-LunarDate",
+  "type": "commonjs",
+  "repository": "https://github.com/MMRIZE/MMM-LunarDate",
   "keywords": [
     "magic mirror",
     "module",
@@ -12,9 +13,10 @@
   "author": "eouia",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/eouia/MMM-LunarDate/issues"
+    "url": "https://github.com/MMRIZE/MMM-LunarDate/issues"
   },
   "dependencies": {
-    "xml2json-light": "^1.0.6"
+    "lunar-javascript": "^1.6.12",
+    "moment": "^2.29.4"
   }
 }

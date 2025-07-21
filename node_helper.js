@@ -1,6 +1,5 @@
 var moment = require("moment")
-var request = require('request')
-var parser = require('xml2json-light')
+var Solar = require('lunar-javascript').Solar
 
 var NodeHelper = require("node_helper")
 
@@ -30,44 +29,36 @@ module.exports = NodeHelper.create({
       //this.sendSocketNotification("LUNARDATE", this.lastResponse)
     } else {
       this.lastQuery = now.format("YYYY-MM-DD")
-      this.getLunarDateFromAPI(now)
+      this.getLunarDateFromLibrary(now)
     }
   },
 
-  getLunarDateFromAPI: function(m) {
-    var solYear = m.format("YYYY")
-    var solMonth = m.format("MM")
-    var solDay = m.format("DD")
-
-    var url = 'http://apis.data.go.kr/B090041/openapi/service/LrsrCldInfoService/getLunCalInfo'
-    var queryParams = '?' + encodeURIComponent('ServiceKey') + '=' + this.config.apiKey
-    queryParams += '&' + encodeURIComponent('solYear') + '=' + encodeURIComponent(solYear) /* 연 */
-    queryParams += '&' + encodeURIComponent('solMonth') + '=' + encodeURIComponent(solMonth); /* 월 */
-    queryParams += '&' + encodeURIComponent('solDay') + '=' + encodeURIComponent(solDay); /* 일 */
-
-    var self = this
-    request({
-        url: url + queryParams,
-        method: 'GET'
-    }, (error, response, body) => {
-        var item = {}
-        //console.log('Headers', JSON.stringify(response.headers));
-        //console.log('Reponse received', body);
-        if (error) {
-          console.log ("[LUNARDATE] Error:", error)
-          this.sendSocketNotification("ERROR", result.response.header.resultMsg)
-          return
-        }
-        console.log("[LUNARDATE] Data received from API.")
-        var result = parser.xml2json(body)
-        if (response.statusCode !== 200 || result.response.header.resultCode !== "00") {
-          console.log ("[LUNARDATE] Error in received data.")
-          this.sendSocketNotification("ERROR", result.response.header.resultMsg)
-        } else {
-          console.log("[LUNARDATE] Data received from API.")
-          this.sendSocketNotification("LUNARDATE", this.parse(result.response.body.items.item))
-        }
-    })
+  getLunarDateFromLibrary: function(m) {
+    try {
+      var solar = Solar.fromDate(m.toDate())
+      var lunar = solar.getLunar()
+      
+      // Create an object that matches the API response format
+      var lunarData = {
+        solYear: m.format("YYYY"),
+        solMonth: m.format("MM"),
+        solDay: m.format("DD"),
+        lunYear: lunar.getYear().toString(),
+        lunMonth: String(lunar.getMonth()).padStart(2, '0'),
+        lunDay: String(lunar.getDay()).padStart(2, '0'),
+        lunLeapmonth: "", // Library doesn't provide direct leap month info
+        lunSecha: lunar.getYearInGanZhi(),
+        lunWolgeon: lunar.getMonthInGanZhi(),
+        lunIljin: lunar.getDayInGanZhi(),
+        lunNday: "30" // Default value since library doesn't provide this easily
+      }
+      
+      console.log("[LUNARDATE] Data calculated locally.")
+      this.sendSocketNotification("LUNARDATE", this.parse(lunarData))
+    } catch (error) {
+      console.log("[LUNARDATE] Error calculating lunar date:", error)
+      this.sendSocketNotification("ERROR", "Failed to calculate lunar date")
+    }
   },
 
   parse: function(obj) {
@@ -148,8 +139,8 @@ module.exports = NodeHelper.create({
     ret = (isLeapMonth) ? ret.replace("%LUNAR_LEAPMONTH%", "Leap") : ret.replace("%LUNAR_LEAPMONTH%", "")
 
     var y = obj.lunSecha.split('')
-    var sIndex = stem10.k.indexOf(y[0])
-    var bIndex = branch12.k.indexOf(y[1])
+    var sIndex = stem10.c.indexOf(y[0])  // Use Chinese array for lookup
+    var bIndex = branch12.c.indexOf(y[1])  // Use Chinese array for lookup
     ret = ret.replace("%LUNAR_YEAR_STEM_K%", stem10.k[sIndex])
     ret = ret.replace("%LUNAR_YEAR_BRANCH_K%", branch12.k[bIndex])
     ret = ret.replace("%LUNAR_YEAR_S60_K%", stem10.k[sIndex] + branch12.k[bIndex])
@@ -162,8 +153,8 @@ module.exports = NodeHelper.create({
     ret = ret.replace("%LUNAR_YEAR_BRANCH_ZODIAC%", branch12.zodiac[bIndex])
 
     y = obj.lunWolgeon.split('')
-    sIndex = stem10.k.indexOf(y[0])
-    bIndex = branch12.k.indexOf(y[1])
+    sIndex = stem10.c.indexOf(y[0])  // Use Chinese array for lookup
+    bIndex = branch12.c.indexOf(y[1])  // Use Chinese array for lookup
     ret = ret.replace("%LUNAR_MONTH_STEM_K%", stem10.k[sIndex])
     ret = ret.replace("%LUNAR_MONTH_BRANCH_K%", branch12.k[bIndex])
     ret = ret.replace("%LUNAR_MONTH_S60_K%", stem10.k[sIndex] + branch12.k[bIndex])
@@ -176,8 +167,8 @@ module.exports = NodeHelper.create({
     ret = ret.replace("%LUNAR_MONTH_BRANCH_ZODIAC%", branch12.zodiac[bIndex])
 
     y = obj.lunIljin.split('')
-    sIndex = stem10.k.indexOf(y[0])
-    bIndex = branch12.k.indexOf(y[1])
+    sIndex = stem10.c.indexOf(y[0])  // Use Chinese array for lookup
+    bIndex = branch12.c.indexOf(y[1])  // Use Chinese array for lookup
     ret = ret.replace("%LUNAR_DAY_STEM_K%", stem10.k[sIndex])
     ret = ret.replace("%LUNAR_DAY_BRANCH_K%", branch12.k[bIndex])
     ret = ret.replace("%LUNAR_DAY_S60_K%", stem10.k[sIndex] + branch12.k[bIndex])

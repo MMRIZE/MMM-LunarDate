@@ -7,9 +7,7 @@ Module.register("MMM-LunarDate", {
         <br/>Month of %LUNAR_MONTH_STEM_COLOR% %LUNAR_MONTH_BRANCH_ZODIAC%
         <br/>Year of %LUNAR_YEAR_STEM_COLOR% %LUNAR_YEAR_BRANCH_ZODIAC%
       </p>
-    `, //This is ES6 Style. If you use ES5 Style, modify it.
-
-    apiKey : "9qwEEJZunbv%2BuXNPlIThdHrl6%2Bkr8Csx%2BBzknlYwJCq%2FL2bPhpYdd5gPRy0nvKBrmoVSCmR15z3B0G5s1DbqTg%3D%3D",
+    `,
   },
   start: function() {
     this.sendSocketNotification("INIT", this.config)
