@@ -4,7 +4,10 @@
   "description": "A MagicMirror² module for displaying today's Lunar date.",
   "main": "MMM-LunarDate.js",
   "type": "commonjs",
-  "repository": "https://github.com/MMRIZE/MMM-LunarDate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MMRIZE/MMM-LunarDate.git"
+  },
   "keywords": [
     "magic mirror",
     "module",

@@ -21,7 +21,7 @@ Module.register("MMM-LunarDate", {
     return wrapper
   },
 
-  notificationReceived: function(noti, payload) {
+  notificationReceived: function(noti) {
     if (noti == "DOM_OBJECTS_CREATED") {
       this.sendSocketNotification("GET_LUNARDATE")
     }

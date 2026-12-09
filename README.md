@@ -1,6 +1,6 @@
 # MMM-LunarDate
 
-**MMM-LunarDate** is a module for [MagicMirror](https://magicmirror.builders/) to display the Lunar date of today (Chinese Zodiac).
+**MMM-LunarDate** is a module for [MagicMirror²](https://magicmirror.builders/) to display the Lunar date of today (Chinese Zodiac).
 
 ## Screenshot
 
