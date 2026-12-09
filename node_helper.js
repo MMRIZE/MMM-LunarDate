@@ -1,4 +1,3 @@
-var moment = require("moment")
 var Solar = require('lunar-javascript').Solar
 
 var NodeHelper = require("node_helper")
@@ -23,26 +22,29 @@ module.exports = NodeHelper.create({
   },
 
   responseLunarDate: function(force = false) {
-    var now = new moment()
-    if (this.lastQuery && now.format("YYYY-MM-DD") == this.lastQuery && this.lastResponse && force !== true) {
+    var now = new Date()
+    var dateKey = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map(value => String(value).padStart(2, '0'))
+      .join('-')
+    if (this.lastQuery && dateKey == this.lastQuery && this.lastResponse && force !== true) {
       // do nothing
       //this.sendSocketNotification("LUNARDATE", this.lastResponse)
     } else {
-      this.lastQuery = now.format("YYYY-MM-DD")
+      this.lastQuery = dateKey
       this.getLunarDateFromLibrary(now)
     }
   },
 
-  getLunarDateFromLibrary: function(m) {
+  getLunarDateFromLibrary: function(date) {
     try {
-      var solar = Solar.fromDate(m.toDate())
+      var solar = Solar.fromDate(date)
       var lunar = solar.getLunar()
-      
+
       // Create an object that matches the API response format
       var lunarData = {
-        solYear: m.format("YYYY"),
-        solMonth: m.format("MM"),
-        solDay: m.format("DD"),
+        solYear: String(date.getFullYear()),
+        solMonth: String(date.getMonth() + 1).padStart(2, '0'),
+        solDay: String(date.getDate()).padStart(2, '0'),
         lunYear: lunar.getYear().toString(),
         lunMonth: String(lunar.getMonth()).padStart(2, '0'),
         lunDay: String(lunar.getDay()).padStart(2, '0'),
@@ -52,7 +54,7 @@ module.exports = NodeHelper.create({
         lunIljin: lunar.getDayInGanZhi(),
         lunNday: "30" // Default value since library doesn't provide this easily
       }
-      
+
       console.log("[LUNARDATE] Data calculated locally.")
       this.sendSocketNotification("LUNARDATE", this.parse(lunarData))
     } catch (error) {

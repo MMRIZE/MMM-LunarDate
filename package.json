@@ -16,7 +16,6 @@
     "url": "https://github.com/MMRIZE/MMM-LunarDate/issues"
   },
   "dependencies": {
-    "lunar-javascript": "^1.7.9",
-    "moment": "^2.31.0"
+    "lunar-javascript": "^1.7.9"
   }
 }
