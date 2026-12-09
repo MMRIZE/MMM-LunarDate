@@ -1,6 +1,6 @@
 {
   "name": "mmm-lunardate",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A MagicMirror² module for displaying today's Lunar date.",
   "main": "MMM-LunarDate.js",
   "type": "commonjs",
