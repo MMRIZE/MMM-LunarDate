@@ -26,7 +26,7 @@
     "test": "node --run lint"
   },
   "dependencies": {
-    "lunar-javascript": "^1.7.9"
+    "lunar-javascript": "^1.8.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
